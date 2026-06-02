@@ -1,5 +1,8 @@
 "use client"
 
+import Sidebar from "@/components/Sidebar"
+import {BrainVisualizer} from "@/components/BrainVisualizer"
+
 import { useEffect } from "react"
 import { useBrainStore } from "@/store/useBrainStore"
 
@@ -30,17 +33,13 @@ export default function Home() {
         </div>
         
         {/* Placeholder for the medicine buttons */}
-        <div className="flex-1 rounded border border-dashed border-zinc-700 flex items-center justify-center text-zinc-600 text-sm">
-          Sidebar Component Pending
-        </div>
+       <Sidebar/>
       </section>
 
       {/* RIGHT COLUMN: The Visualizer Canvas */}
       <section className="flex-1 relative flex items-center justify-center bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-900 to-zinc-950">
         {/* Placeholder for the SVG Brain */}
-        <div className="rounded border border-dashed border-zinc-700 p-12 text-zinc-600 text-sm">
-          Framer Motion Brain Pending
-        </div>
+        <BrainVisualizer/>
       </section>
     </main>
   )

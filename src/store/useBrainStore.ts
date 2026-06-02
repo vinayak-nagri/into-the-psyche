@@ -30,6 +30,7 @@ interface BrainState {
   brainRegions: BrainRegion[]
   activeMedicine: Medicine | null
   activeEffects: ActiveEffect[]
+  activeRegions: string[]
   
   // UI State
   isInitializing: boolean
@@ -38,6 +39,7 @@ interface BrainState {
   // Actions
   initializeStore: () => Promise<void>
   setActiveMedicine: (medicineId: string) => Promise<void>
+  setActiveRegions: (regions: string[]) => void
 }
 
 // 3. The Actual Store Implementation
@@ -46,6 +48,7 @@ export const useBrainStore = create<BrainState>((set, get) => ({
   brainRegions: [],
   activeMedicine: null,
   activeEffects: [],
+  activeRegions: [],
   isInitializing: true,
   isFetchingEffects: false,
 
@@ -93,5 +96,7 @@ export const useBrainStore = create<BrainState>((set, get) => ({
       activeEffects: (data as ActiveEffect[]) || [], 
       isFetchingEffects: false 
     })
-  }
+  },
+  
+  setActiveRegions: (regions) => set({ activeRegions: regions }),
 }))
